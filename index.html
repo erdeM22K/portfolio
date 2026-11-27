@@ -3,319 +3,382 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mein Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Erdem Kardas – Web Developer &amp; Medieninformatiker</title>
+    <meta name="description" content="Portfolio von Erdem Kardas – moderne, minimalistische und interaktive Web-Erlebnisse. Medieninformatik mit Fokus auf Frontend-Development und UI/UX.">
+    <meta name="theme-color" content="#0a0a0c">
+    <meta property="og:title" content="Erdem Kardas – Portfolio">
+    <meta property="og:description" content="Moderne, minimalistische und interaktive Web-Erlebnisse.">
+    <meta property="og:image" content="assets/web/portfolio_1.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6a3d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%230a0a0c'%3EEK%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="canvas-container"></div>
-    <div id="stars-container"></div>
-    <button id="scrollToTopBtn" title="Nach oben"><i class="fa-solid fa-arrow-up"></i></button>
-
-    <div class="menu-btn" id="menu-btn">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
+    <div class="bg" aria-hidden="true">
+        <div class="bg-orb bg-orb--1"></div>
+        <div class="bg-orb bg-orb--2"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-noise"></div>
     </div>
 
-    <nav class="nav-overlay" id="nav-overlay">
-        <ul>
-            <li><a href="#header">Home</a></li>
-            <li><a href="#about">Über mich</a></li>
-            <li><a href="#projects">Projekte</a></li>
-            <li><a href="#contact">Kontakt</a></li>
-        </ul>
-    </nav>
+    <!-- ============ NAVIGATION ============ -->
+    <header class="nav" id="nav">
+        <a href="#top" class="nav-logo" aria-label="Zum Seitenanfang">
+            <span class="nav-logo-mark">EK</span>
+            <span class="nav-logo-text">Erdem Kardas</span>
+        </a>
 
-    <section id="header" class="panel header-section">
-        <div class="hero-container">
-            <div class="hero-text-box">
-                <p class="greeting">HEY, ICH BIN</p>
-                <h1>Erdem <br><span class="accent">Kardas </span></h1>
-                <p class="subheadline">Ich entwerfe und programmiere moderne, minimalistische und interaktive Web-Erlebnisse.</p>
-                <div class="hero-cta">
-                    <a href="#projects" class="hero-btn-primary gsap-scroll-link">Meine Projekte</a>
-                    <a href="#contact" class="hero-btn-secondary gsap-scroll-link">Kontakt</a>
+        <nav class="nav-links" aria-label="Hauptnavigation">
+            <a href="#about" data-nav>Über mich</a>
+            <a href="#projects" data-nav>Projekte</a>
+            <a href="#contact" data-nav>Kontakt</a>
+        </nav>
+
+        <a href="#contact" class="btn btn--small nav-cta">Let's talk</a>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span>
+        </button>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <nav aria-label="Mobile Navigation">
+            <a href="#top"><span>01</span>Home</a>
+            <a href="#about"><span>02</span>Über mich</a>
+            <a href="#projects"><span>03</span>Projekte</a>
+            <a href="#contact"><span>04</span>Kontakt</a>
+        </nav>
+        <a href="mailto:erdemk22contact@gmail.com" class="mobile-menu-mail">erdemk22contact@gmail.com</a>
+    </div>
+
+    <main id="top">
+        <!-- ============ HERO ============ -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <p class="eyebrow reveal">
+                        <span class="pulse-dot"></span>
+                        Medieninformatik · Frontend · UI/UX
+                    </p>
+
+                    <h1 class="hero-title">
+                        <span class="line"><span class="reveal-up">Hey, ich bin</span></span>
+                        <span class="line"><span class="reveal-up" style="--d: .08s">Erdem <em class="serif accent">Kardas.</em></span></span>
+                    </h1>
+
+                    <p class="hero-sub reveal" style="--d: .25s">
+                        Ich entwerfe und programmiere <em class="serif">moderne, minimalistische</em> und interaktive Web-Erlebnisse – mit sauberem Code und Animationen, die im Detail überraschen.
+                    </p>
+
+                    <div class="hero-cta reveal" style="--d: .35s">
+                        <a href="#projects" class="btn btn--primary">
+                            Meine Projekte
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                        </a>
+                        <a href="#contact" class="btn btn--ghost">Kontakt aufnehmen</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal" style="--d: .2s">
+                    <div class="portrait" data-tilt>
+                        <img src="assets/web/Bewerbungsfoto.jpg" alt="Portrait von Erdem Kardas" width="887" height="1100" fetchpriority="high">
+                        <div class="portrait-badge">
+                            <span class="portrait-badge-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                            </span>
+                            <span><small>Standort</small>Remote / Deutschland</span>
+                        </div>
+                    </div>
+                    <div class="floating-chip floating-chip--1"><i class="devicon-react-original colored"></i> React</div>
+                    <div class="floating-chip floating-chip--2"><i class="devicon-vuejs-plain colored"></i> Vue.js</div>
                 </div>
             </div>
+
+            <a href="#about" class="scroll-hint" aria-label="Nach unten scrollen">
+                <span></span>
+            </a>
+        </section>
+
+        <!-- ============ TECH MARQUEE ============ -->
+        <div class="marquee" aria-label="Technologien">
+            <div class="marquee-track">
+                <ul>
+                    <li><i class="devicon-html5-plain"></i>HTML5</li>
+                    <li><i class="devicon-css3-plain"></i>CSS3</li>
+                    <li><i class="devicon-javascript-plain"></i>JavaScript</li>
+                    <li><i class="devicon-react-original"></i>React</li>
+                    <li><i class="devicon-vuejs-plain"></i>Vue.js</li>
+                    <li><i class="devicon-nestjs-original"></i>Nest.js</li>
+                    <li><i class="devicon-threejs-original"></i>Three.js</li>
+                    <li><i class="devicon-firebase-plain"></i>Firebase</li>
+                    <li><i class="devicon-csharp-plain"></i>C#</li>
+                    <li><span class="marquee-gsap">G</span>GSAP</li>
+                </ul>
+                <ul aria-hidden="true">
+                    <li><i class="devicon-html5-plain"></i>HTML5</li>
+                    <li><i class="devicon-css3-plain"></i>CSS3</li>
+                    <li><i class="devicon-javascript-plain"></i>JavaScript</li>
+                    <li><i class="devicon-react-original"></i>React</li>
+                    <li><i class="devicon-vuejs-plain"></i>Vue.js</li>
+                    <li><i class="devicon-nestjs-original"></i>Nest.js</li>
+                    <li><i class="devicon-threejs-original"></i>Three.js</li>
+                    <li><i class="devicon-firebase-plain"></i>Firebase</li>
+                    <li><i class="devicon-csharp-plain"></i>C#</li>
+                    <li><span class="marquee-gsap">G</span>GSAP</li>
+                </ul>
+            </div>
         </div>
-    </section>
-    
-    <section id="about" class="panel about-section">
-        <h2>ÜBER MICH</h2>
-        <div class="about-container">
-            <div class="about-left">
-                <div class="simple-timeline">
-                    
-                    <div class="timeline-item gsap-fade-left">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-box">
-                            <span class="date">2022 - HEUTE</span>
-                            <h4>Studium: Medieninformatik</h4>
+
+        <!-- ============ ABOUT ============ -->
+        <section class="section" id="about">
+            <div class="container">
+                <header class="section-head">
+                    <span class="section-index reveal">01 — Über mich</span>
+                    <h2 class="section-title reveal">Ideen in <em class="serif accent">funktionale</em> Prototypen verwandeln.</h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="about-copy">
+                        <p class="lead reveal">
+                            Ich entwickle digitale Erlebnisse, die durch Interaktion begeistern. Mein Fokus liegt auf minimalistischem Design und Animationen, die den Nutzer überraschen.
+                        </p>
+                        <p class="reveal">
+                            Ob als treibende Kraft in Uni-Projekten oder bei eigenen Experimenten: Ich liebe es, Ideen in funktionale Prototypen zu verwandeln und das „Wow“ im Detail zu finden.
+                        </p>
+                        <p class="reveal">
+                            Ich verbinde sauberen Code mit performantem Design. Durch die Kombination moderner Frameworks wie React oder Vue.js mit ausdrucksstarken GSAP-Animationen schaffe ich nutzerzentrierte Web-Erlebnisse, die weit über das Standard-Webdesign hinausgehen.
+                        </p>
+
+                        <div class="stats">
+                            <div class="stat reveal">
+                                <strong>2017</strong>
+                                <span>Erste Zeile Code</span>
+                            </div>
+                            <div class="stat reveal" style="--d:.08s">
+                                <strong>5</strong>
+                                <span>Ausgewählte Projekte</span>
+                            </div>
+                            <div class="stat reveal" style="--d:.16s">
+                                <strong>UI/UX</strong>
+                                <span>Frontend-Fokus</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ol class="timeline">
+                        <li class="timeline-item reveal">
+                            <span class="timeline-date">2022 — Heute</span>
+                            <h3>Studium: Medieninformatik</h3>
                             <p>Vertiefung im Web-Engineering mit Fokus auf interaktives Frontend-Development und moderne UI/UX-Konzepte.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item gsap-fade-left">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-box">
-                            <span class="date">2019 - 2021</span>
-                            <h4>Fachhochschulreife</h4>
+                        </li>
+                        <li class="timeline-item reveal">
+                            <span class="timeline-date">2019 — 2021</span>
+                            <h3>Fachhochschulreife</h3>
                             <p>Erweiterung der C#-Kenntnisse, erste tiefere Einblicke in relationale Datenbanksysteme sowie die praxisnahe Entwicklung kleinerer Applikationen.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item gsap-fade-left">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-box">
-                            <span class="date">2017 - 2019</span>
-                            <h4>Informatik-Schwerpunkt</h4>
+                        </li>
+                        <li class="timeline-item reveal">
+                            <span class="timeline-date">2017 — 2019</span>
+                            <h3>Informatik-Schwerpunkt</h3>
                             <p>Einstieg in die Programmierung durch C# in der Schul-AG und Entdeckung der Leidenschaft für Software-Entwicklung.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item gsap-fade-left">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-box">
-                            <span class="date">VOR 2017</span>
-                            <h4>Erste Schritte</h4>
+                        </li>
+                        <li class="timeline-item reveal">
+                            <span class="timeline-date">Vor 2017</span>
+                            <h3>Erste Schritte</h3>
                             <p>Faszination für Hardware-Komponenten und PCs, aus der sich sukzessive mein Interesse für Software-Logik entwickelte.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section class="section" id="projects">
+            <div class="container">
+                <header class="section-head section-head--row">
+                    <div>
+                        <span class="section-index reveal">02 — Projekte</span>
+                        <h2 class="section-title reveal">Ausgewählte <em class="serif accent">Arbeiten.</em></h2>
+                    </div>
+                    <p class="section-aside reveal">Von interaktiven Lernspielen bis zum Full-Stack-Konfigurator. Klicke auf ein Projekt für Details und Screenshots.</p>
+                </header>
+
+                <!-- Karten werden aus script.js (projectsData) gerendert -->
+                <div class="projects" id="project-list"></div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="section section--contact" id="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-intro">
+                        <span class="section-index reveal">03 — Kontakt</span>
+                        <h2 class="contact-title reveal">Lass uns <em class="serif accent">zusammen&shy;arbeiten.</em></h2>
+                        <p class="reveal">Egal ob du ein konkretes Projekt im Sinn hast, Entwickler-Unterstützung brauchst oder einfach nur „Hallo“ sagen möchtest – ich freue mich auf deine Nachricht.</p>
+
+                        <div class="contact-cards">
+                            <div class="contact-card reveal">
+                                <span class="contact-card-label">E-Mail</span>
+                                <a href="mailto:erdemk22contact@gmail.com" class="contact-card-value">erdemk22contact@gmail.com</a>
+                                <button class="copy-btn" id="copy-mail" data-copy="erdemk22contact@gmail.com" aria-label="E-Mail-Adresse kopieren">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                                    <span>Kopieren</span>
+                                </button>
+                            </div>
+                            <div class="contact-card reveal" style="--d:.08s">
+                                <span class="contact-card-label">Standort</span>
+                                <span class="contact-card-value">Remote / Deutschland</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <div class="about-right">
-                <div class="profile-card">
-                    <img src="assets/Bewerbungsfoto.png" alt="Mein Bild" class="profile-img gsap-fade-up">
-                    
-                    <div class="profile-name-box gsap-fade-up">
-                        <h3>Erdem Kardas</h3>
-                    </div>
-                    
-                    <div class="profile-desc-box gsap-fade-up">
-                        <p>Ich entwickle digitale Erlebnisse, die durch Interaktion begeistern. Mein Fokus liegt auf minimalistischem Design und Animationen, die den Nutzer überraschen. Ob als treibende Kraft in Uni-Projekten oder bei eigenen Experimenten: Ich liebe es, Ideen in funktionale Prototypen zu verwandeln und das 'Wow' im Detail zu finden.</p>
-                        <p>Ich verbinde sauberen Code mit performantem Design. Durch die Kombination moderner Frameworks wie React oder Vue.js mit ausdrucksstarken GSAP-Animationen schaffe ich nutzerzentrierte Web-Erlebnisse, die weit über das Standard-Webdesign hinausgehen.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section id="projects" class="panel project-section">
-        <h2>Meine Projekte</h2>
-        
-        <div class="project-grid">
-            <div class="project-card" data-id="0">
-                <div class="img-wrapper">
-                    <img src="assets/thm_universum_1.png" alt="THM-Universum">
-                </div>
-                <h3>THM-Universum</h3>
-                <div class="tech-icons">
-                    <i class="devicon-html5-plain" title="HTML5"></i>
-                    <i class="devicon-css3-plain" title="CSS3"></i>
-                    <i class="devicon-javascript-plain" title="JavaScript"></i>
-                    <i class="devicon-threejs-original" title="GSAP"></i>
-                </div>
-            </div>
-            
-            <div class="project-card" data-id="1">
-                <div class="img-wrapper">
-                    <img src="assets/PizzaLab_1.png" alt="PizzaLab">
-                </div>
-                <h3>PizzaLab</h3>
-                <div class="tech-icons">
-                    <i class="devicon-react-original" title="React"></i>
-                    <i class="fa-brands fa-vuejs" title="Vue.JS"></i>
-                    <i class="devicon-nestjs-original" title="Nest.js"></i>
-                </div>
-            </div>
-
-            <div class="project-card" data-id="2">
-                <div class="img-wrapper">
-                    <img src="assets/bobrmon_1.png" alt="Bobrmon">
-                </div>
-                <h3>Bobrmon</h3>
-                <div class="tech-icons">
-                    <i class="devicon-html5-plain" title="HTML5"></i>
-                    <i class="devicon-css3-plain" title="CSS3"></i>
-                    <i class="devicon-javascript-plain" title="JavaScript"></i>
-                    <i class="devicon-threejs-original" title="GSAP"></i>
-                </div>
-            </div>
-
-            <div class="project-card" data-id="3">
-                <div class="img-wrapper">
-                    <img src="assets/wetterauer_störche_1.png" alt="Wetterauer-Störche DV">
-                </div>
-                <h3>Wetterauer-Störche DV</h3>
-                <div class="tech-icons">
-                    <i class="devicon-html5-plain" title="HTML5"></i>
-                    <i class="devicon-css3-plain" title="CSS3"></i>
-                    <i class="devicon-javascript-plain" title="JavaScript"></i>
-                    <i class="devicon-threejs-original" title="GSAP"></i>
-                </div>
-            </div>
-
-            <div class="project-card" data-id="4">
-                <div class="img-wrapper">
-                    <img src="assets/portfolio_1.png" alt="Portfolio">
-                </div>
-                <h3>Portfolio</h3>
-                <div class="tech-icons">
-                    <i class="devicon-html5-plain" title="HTML5"></i>
-                    <i class="devicon-css3-plain" title="CSS3"></i>
-                    <i class="devicon-javascript-plain" title="JavaScript"></i>
-                    <i class="devicon-threejs-original" title="GSAP"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section id="contact" class="panel contact-section">
-        <h2>KONTAKT</h2>
-        
-        <div class="contact-container">
-            <div class="contact-left">
-                <div class="contact-text">
-                    <h3>Lass uns zusammenarbeiten!</h3>
-                    <p>Egal ob du ein konkretes Projekt im Sinn hast, Entwickler-Unterstützung brauchst oder einfach nur "Hallo" sagen möchtest – ich freue mich auf deine Nachricht.</p>
-                </div>
-                
-                <div class="contact-info">
-                    <p>📍 Standort: Remote / Deutschland</p>
-                    <p>✉️ E-Mail: <a href="mailto:erdemk22contact@gmail.com">erdemk22contact@gmail.com</a></p>
-                </div>
-                <!--
-                <div class="social-section">
-                    <h3>FINDE MICH AUF</h3>
-                    <div class="social-links">
-                        <a href="https://github.com/erdeM22K" target="_blank" title="GitHub"><i class="devicon-github-original"></i> GitHub</a>
-                        <a href="#" target="_blank" title="LinkedIn"><i class="devicon-linkedin-plain"></i> LinkedIn</a>
-                    </div>
-                </div>-->
-            </div>
-
-            <div class="contact-right">
-                <form id="contact-form">
-                    <div class="form-row">
-                        <div class="input-group">
-                            <label for="vorname">VORNAME</label>
-                            <input type="text" id="vorname" name="vorname" required>
+                    <form id="contact-form" class="form reveal" novalidate>
+                        <div class="form-row">
+                            <div class="field">
+                                <input type="text" id="vorname" name="vorname" placeholder=" " autocomplete="given-name" required>
+                                <label for="vorname">Vorname</label>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="nachname" name="nachname" placeholder=" " autocomplete="family-name" required>
+                                <label for="nachname">Nachname</label>
+                            </div>
                         </div>
-                        <div class="input-group">
-                            <label for="nachname">NACHNAME</label>
-                            <input type="text" id="nachname" name="nachname" required>
-                        </div>
-                    </div>
-                    
-                    <div class="input-group">
-                        <label for="email">E-MAIL</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    
-                    <div class="input-group">
-                        <label for="nachricht">NACHRICHT</label>
-                        <textarea id="nachricht" name="nachricht" rows="8" required></textarea>
-                    </div>
-                    
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="datenschutz" name="datenschutz" required>
-                        <label for="datenschutz">Ich habe die <a href="#" id="open-dsgvo-form">Datenschutzerklärung</a> gelesen und akzeptiere sie.</label>
-                    </div>
-                    
-                    <div class="submit-container">
-                        <button type="submit" class="submit-btn">Absenden!</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
 
-    <footer class="site-footer">
-        <div class="footer-container">
-            <p>&copy; 2026 Erdem Kardas. Alle Rechte vorbehalten.</p>
-            <div class="footer-links">
-                <a href="#" id="open-impressum-footer" class="footer-link">Impressum</a>
-                <a href="#" id="open-dsgvo-footer" class="footer-link">Datenschutzerklärung (DSGVO)</a>
+                        <div class="field">
+                            <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required>
+                            <label for="email">E-Mail</label>
+                        </div>
+
+                        <div class="field">
+                            <textarea id="nachricht" name="nachricht" rows="6" placeholder=" " required></textarea>
+                            <label for="nachricht">Deine Nachricht</label>
+                        </div>
+
+                        <label class="checkbox">
+                            <input type="checkbox" id="datenschutz" name="datenschutz" required>
+                            <span class="checkbox-box" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
+                            </span>
+                            <span>Ich habe die <a href="#" data-open="dsgvo-modal">Datenschutzerklärung</a> gelesen und akzeptiere sie.</span>
+                        </label>
+
+                        <button type="submit" class="btn btn--primary btn--block submit-btn">
+                            <span class="submit-label">Nachricht senden</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </button>
+
+                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p class="footer-big" aria-hidden="true">Erdem <em class="serif">Kardas</em></p>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> Erdem Kardas. Alle Rechte vorbehalten.</p>
+                <div class="footer-links">
+                    <a href="#" data-open="impressum-modal">Impressum</a>
+                    <a href="#" data-open="dsgvo-modal">Datenschutz</a>
+                    <button class="to-top" id="to-top" aria-label="Nach oben">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                    </button>
+                </div>
             </div>
         </div>
     </footer>
 
-    <div id="project-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" id="close-modal">&times;</span>
-            
-            <div class="carousel-wrapper">
-                <div class="carousel-container">
-                    <img id="carousel-img" src="" alt="Projekt Ansicht">
+    <!-- ============ PROJEKT-MODAL ============ -->
+    <dialog class="modal modal--project" id="project-modal" aria-labelledby="modal-title">
+        <div class="modal-panel">
+            <button class="modal-close" data-close aria-label="Schließen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+
+            <div class="gallery">
+                <div class="gallery-stage" id="gallery-stage">
+                    <img id="gallery-img" src="" alt="">
+                    <button class="gallery-btn gallery-btn--prev" id="gallery-prev" aria-label="Vorheriges Bild">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                    </button>
+                    <button class="gallery-btn gallery-btn--next" id="gallery-next" aria-label="Nächstes Bild">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <span class="gallery-count" id="gallery-count"></span>
                 </div>
-                
-                <div class="carousel-controls">
-                    <button class="carousel-btn" id="carousel-prev">&#10094;</button>
-                    <button class="carousel-btn" id="carousel-next">&#10095;</button>
-                </div>
+                <div class="gallery-thumbs" id="gallery-thumbs"></div>
             </div>
-            
-            <h3 id="modal-title">Projekt Titel</h3>
-            <p id="modal-desc">Hier steht die ausführliche Beschreibung...</p>
-            
-            <div id="modal-tools" class="tech-icons modal-icons"></div>
+
+            <div class="modal-body">
+                <span class="section-index" id="modal-index"></span>
+                <h3 id="modal-title"></h3>
+                <div class="tags" id="modal-tags"></div>
+                <p id="modal-desc"></p>
+            </div>
         </div>
-    </div>
+    </dialog>
 
-    <div id="dsgvo-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" id="close-dsgvo">&times;</span>
-            <div class="modal-body" style="max-height: 80vh; overflow-y: auto; padding-right: 10px;">
-                <h3>Datenschutzerklärung</h3>
-                
-                <p><strong>1. Datenschutz auf einen Blick</strong><br>
-                Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften.</p>
+    <!-- ============ DATENSCHUTZ ============ -->
+    <dialog class="modal modal--text" id="dsgvo-modal" aria-labelledby="dsgvo-title">
+        <div class="modal-panel">
+            <button class="modal-close" data-close aria-label="Schließen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <div class="modal-body prose">
+                <h3 id="dsgvo-title">Datenschutzerklärung</h3>
 
-                <p><strong>2. Verantwortliche Stelle</strong><br>
-                Erdem Kardas, Am Hans-Geis-Küppel 14, 61203 Reichelsheim<br>
+                <h4>1. Datenschutz auf einen Blick</h4>
+                <p>Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften.</p>
+
+                <h4>2. Verantwortliche Stelle</h4>
+                <p>Erdem Kardas, Am Hans-Geis-Küppel 14, 61203 Reichelsheim<br>
                 E-Mail: erdemk22contact@gmail.com</p>
 
-                <p><strong>3. Datenerfassung & Kontakt</strong><br>
-                Wenn Sie uns per Kontaktformular oder E-Mail kontaktieren, speichern wir Ihre Angaben zwecks Bearbeitung der Anfrage. Für den technischen Versand nutzen wir den Dienst <strong>EmailJS</strong>. Die Daten werden zur Weiterleitung an unser E-Mail-Postfach verarbeitet.</p>
+                <h4>3. Datenerfassung &amp; Kontakt</h4>
+                <p>Wenn Sie uns per Kontaktformular oder E-Mail kontaktieren, speichern wir Ihre Angaben zwecks Bearbeitung der Anfrage. Für den technischen Versand nutzen wir den Dienst <strong>EmailJS</strong>. Die Daten werden zur Weiterleitung an unser E-Mail-Postfach verarbeitet.</p>
 
-                <p><strong>4. SSL-/TLS-Verschlüsselung</strong><br>
-                Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung.</p>
+                <h4>4. SSL-/TLS-Verschlüsselung</h4>
+                <p>Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung.</p>
 
-                <p><strong>5. Ihre Rechte</strong><br>
-                Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten sowie ein Recht auf Berichtigung oder Löschung.</p>
-                
-                <p><strong>6. Plugins</strong><br>
-                Diese Seite nutzt <em>Font Awesome & Devicon</em> zur einheitlichen Darstellung von Symbolen. Anbieter ist Fonticons, Inc., USA. Beim Aufruf lädt Ihr Browser die benötigten Daten von deren Servern.</p>
+                <h4>5. Ihre Rechte</h4>
+                <p>Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten sowie ein Recht auf Berichtigung oder Löschung.</p>
 
-                <p>Weitere Details finden Sie unter: <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank">Datenschutzrichtlinie EmailJS</a> und <a href="https://fontawesome.com/privacy" target="_blank">Datenschutz Font Awesome</a>.</p>
+                <h4>6. Schriftarten &amp; Icons (jsDelivr)</h4>
+                <p>Diese Seite bindet Schriftarten (Fontsource: Inter, Instrument Serif) und Icons (<em>Devicon</em>) über das Content Delivery Network <strong>jsDelivr</strong> ein. Beim Aufruf lädt Ihr Browser die benötigten Dateien von dessen Servern; dabei wird Ihre IP-Adresse an den Anbieter übermittelt.</p>
+
+                <p>Weitere Details finden Sie unter: <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener">Datenschutzrichtlinie EmailJS</a> und <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener">Datenschutz jsDelivr</a>.</p>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <div id="impressum-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" id="close-impressum">&times;</span>
-            <h3>Impressum</h3>
-            <p><strong>Angaben gemäß § 5 TMG:</strong></p>
-            <p>Erdem Kardas<br>
-            Am Hans-Geis-Küppel 14<br>
-            61203 Reichelsheim</p>
-            
-            <p><strong>Kontakt:</strong><br>
-            Telefon: 0159 06193210<br>
-            E-Mail: erdemk22contact@gmail.com</p>
+    <!-- ============ IMPRESSUM ============ -->
+    <dialog class="modal modal--text" id="impressum-modal" aria-labelledby="impressum-title">
+        <div class="modal-panel">
+            <button class="modal-close" data-close aria-label="Schließen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <div class="modal-body prose">
+                <h3 id="impressum-title">Impressum</h3>
+                <h4>Angaben gemäß § 5 TMG</h4>
+                <p>Erdem Kardas<br>
+                Am Hans-Geis-Küppel 14<br>
+                61203 Reichelsheim</p>
+
+                <h4>Kontakt</h4>
+                <p>Telefon: 0159 06193210<br>
+                E-Mail: erdemk22contact@gmail.com</p>
+            </div>
         </div>
-    </div>
+    </dialog>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

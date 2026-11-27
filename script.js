@@ -1,511 +1,415 @@
-// ==========================================
-// Zwanghafter Scroll zum Header bei Refresh
-// ==========================================
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
+// ==========================================================
+// Erdem Kardas – Portfolio
+// ==========================================================
 
-window.addEventListener('beforeunload', () => {
-    window.scrollTo(0, 0);
-});
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// Alternativ beim Laden erzwingen:
-window.onload = () => {
-    window.scrollTo(0, 0);
+// ==========================================================
+// 1. Projekt-Daten
+// ==========================================================
+const TECH = {
+    html:     { label: 'HTML5',      icon: 'devicon-html5-plain' },
+    css:      { label: 'CSS3',       icon: 'devicon-css3-plain' },
+    js:       { label: 'JavaScript', icon: 'devicon-javascript-plain' },
+    gsap:     { label: 'GSAP',       icon: null },
+    three:    { label: 'Three.js',   icon: 'devicon-threejs-original' },
+    react:    { label: 'React',      icon: 'devicon-react-original' },
+    vue:      { label: 'Vue.js',     icon: 'devicon-vuejs-plain' },
+    nest:     { label: 'Nest.js',    icon: 'devicon-nestjs-original' },
+    firebase: { label: 'Firebase',   icon: 'devicon-firebase-plain' },
+    sheets:   { label: 'Google Sheets CMS', icon: null }
 };
 
-
-// ==========================================
-// A. Globale Navigation & Smooth Scroll
-// ==========================================
-const menuBtn = document.getElementById('menu-btn');
-const navOverlay = document.getElementById('nav-overlay');
-
-menuBtn.addEventListener('click', () => {
-    navOverlay.classList.toggle('open');
-    menuBtn.classList.toggle('open');
-});
-
-const scrollLinks = document.querySelectorAll('.nav-overlay ul li a, .gsap-scroll-link');
-
-scrollLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        
-        if (navOverlay && menuBtn) {
-            navOverlay.classList.remove('open');
-            menuBtn.classList.remove('open');
-        }
-        
-        const targetId = link.getAttribute('href');
-        
-        gsap.to(window, {
-            duration: 1.2,
-            scrollTo: targetId,
-            ease: "power3.inOut"
-        });
-    });
-});
-
-
-// ==========================================
-// B. Three.js Hintergrund (im Header)
-// ==========================================
-const container = document.getElementById('canvas-container');
-
-if (container) {
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 5;
-
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    container.appendChild(renderer.domElement);
-
-    const cubeGroup = new THREE.Group();
-    scene.add(cubeGroup);
-
-    const geometry = new THREE.BoxGeometry(2.5, 2.5, 2.5);
-
-    const materialWhite = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.2 });
-    const cubeWhite = new THREE.Mesh(geometry, materialWhite);
-    cubeGroup.add(cubeWhite);
-
-    const materialBlue = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true, transparent: true, opacity: 0.5 });
-    const cubeBlue = new THREE.Mesh(geometry, materialBlue);
-    cubeBlue.scale.set(0.98, 0.98, 0.98); 
-    cubeGroup.add(cubeBlue);
-
-    function resizeCube() {
-        let scale = window.innerWidth / 1200;
-        
-        if (scale < 0.5) scale = 0.5;
-        if (scale > 1.2) scale = 1.2;
-
-        cubeGroup.scale.set(scale, scale, scale);
-
-        if (window.innerWidth > 1025) {
-            cubeGroup.position.x = 2.5; 
-            cubeGroup.position.y = 0;
-        } else if (window.innerWidth <= 1025 && window.innerWidth > 768) {
-            cubeGroup.position.x = 0; 
-            cubeGroup.position.y = -1.5; 
-        } else {
-            cubeGroup.position.x = 0; 
-            cubeGroup.position.y = -2;
-        }
-    }
-    
-    resizeCube();
-
-    function animate() {
-        requestAnimationFrame(animate);
-        
-        cubeGroup.rotation.x += 0.005;
-        cubeGroup.rotation.y += 0.005;
-
-        renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        
-        resizeCube();
-    });
-}
-
-// ==========================================
-// C. Projekt-Datenbank & Modal-Logik
-// ==========================================
 const projectsData = [
     {
-        id: 0,
-        title: "THM-Universum",
-        desc: "Das „Medieninformatik Universum“ ist eine interaktive Web-Anwendung, die entwickelt wurde, um Studieninteressierten die vielfältigen Fachbereiche der Medieninformatik spielerisch und immersiv näherzubringen. Anstatt klassischer Informationsbroschüren tauchen die Nutzer in ein Weltall-Setting ein, in dem jeder Planet für einen spezifischen Kernbereich des Studiengangs steht – von Webentwicklung über 3D-Grafik bis hin zum Game Development.",
-        images: [
-            "assets/thm_universum_1.png",
-            "assets/thm_universum_2.png",
-            "assets/thm_universum_3.png"
-        ],
-        tools: ["devicon-html5-plain", "devicon-css3-plain", "devicon-javascript-plain", "devicon-threejs-original"]
+        title: 'THM-Universum',
+        tagline: 'Interaktive Weltall-Reise durch die Fachbereiche der Medieninformatik.',
+        desc: 'Das „Medieninformatik Universum“ ist eine interaktive Web-Anwendung, die entwickelt wurde, um Studieninteressierten die vielfältigen Fachbereiche der Medieninformatik spielerisch und immersiv näherzubringen. Anstatt klassischer Informationsbroschüren tauchen die Nutzer in ein Weltall-Setting ein, in dem jeder Planet für einen spezifischen Kernbereich des Studiengangs steht – von Webentwicklung über 3D-Grafik bis hin zum Game Development.',
+        images: ['thm_universum_1', 'thm_universum_2', 'thm_universum_3'],
+        tech: ['html', 'css', 'js', 'gsap']
     },
     {
-        id: 1,
-        title: "PizzaLab",
-        desc: "Das „PizzaLab“ ist ein Full-Stack-Projekt, das als direkter technischer Vergleich zwischen Vue.js und React konzipiert wurde. Anstatt einer einfachen Webseite wurde ein funktionaler Pizza-Konfigurator entwickelt, bei dem beide Frameworks auf dasselbe, mit Nest.js realisierte Backend sowie eine Firebase-Datenbank zugreifen. Dieses Set-up ermöglichte eine präzise Gegenüberstellung von Syntax, Performance und Entwickler-Workflow. Das Projekt deckt den gesamten Bestellprozess ab – von der Benutzer-Authentifizierung (JWT, Bcrypt) über die Konfigurationslogik bis hin zur Bestellverwaltung. Zusätzlich wurde das System durch einen interaktiven Botpress-Chatbot ergänzt, der Nutzer bei der Pizzakreation unterstützt .",
-        images: [
-            "assets/PizzaLab_1.png",
-            "assets/PizzaLab_2.png",
-            "assets/PizzaLab_3.png",
-            "assets/PizzaLab_4.png"
-        ],
-        tools: ["devicon-react-original", "fa-brands fa-vuejs", "devicon-nestjs-original"]
+        title: 'PizzaLab',
+        tagline: 'Full-Stack Pizza-Konfigurator als Vergleich von Vue.js und React.',
+        desc: 'Das „PizzaLab“ ist ein Full-Stack-Projekt, das als direkter technischer Vergleich zwischen Vue.js und React konzipiert wurde. Anstatt einer einfachen Webseite wurde ein funktionaler Pizza-Konfigurator entwickelt, bei dem beide Frameworks auf dasselbe, mit Nest.js realisierte Backend sowie eine Firebase-Datenbank zugreifen. Dieses Set-up ermöglichte eine präzise Gegenüberstellung von Syntax, Performance und Entwickler-Workflow. Das Projekt deckt den gesamten Bestellprozess ab – von der Benutzer-Authentifizierung (JWT, Bcrypt) über die Konfigurationslogik bis hin zur Bestellverwaltung. Zusätzlich wurde das System durch einen interaktiven Botpress-Chatbot ergänzt, der Nutzer bei der Pizzakreation unterstützt.',
+        images: ['PizzaLab_1', 'PizzaLab_2', 'PizzaLab_3', 'PizzaLab_4'],
+        tech: ['react', 'vue', 'nest', 'firebase']
     },
     {
-        id: 2,
-        title: "Bobrmon",
-        desc: "„Bobermon“ ist ein browserbasiertes Lernspiel, das die Grundlagen der JavaScript-Programmierung auf unterhaltsame Weise vermittelt. Das Spielkonzept kombiniert das Einsammeln von Items auf einem Spielfeld mit einem rundenbasierten Kampfsystem nach dem Vorbild von Pokémon. Die gesammelten Items repräsentieren dabei JavaScript-Code-Schnipsel wie Funktionen, Schleifen oder Bedingungen, die der Spieler aktiv verknüpfen muss, um die Kämpfe gegen Gegner zu bestehen. Von einfachen Funktionsaufrufen in Level 1 bis hin zu komplexen for-Schleifen in höheren Stufen deckt das Projekt ein breites Spektrum an Programmierlogik ab. Die Entwicklung wurde durch eine iterative Feedback-Methode begleitet, bei der Nutzer-Feedback direkt in die Optimierung der Interaktionen und Hitboxen einfloss . Das Projekt demonstriert eindrucksvoll, wie Gamification genutzt werden kann, um abstrakte Informatik-Konzepte greifbar und motivierend zu gestalten.",
-        images: [
-            "assets/bobrmon_1.png",
-            "assets/bobrmon_2.png",
-            "assets/bobrmon_3.png",
-        ],
-        tools: ["devicon-html5-plain", "devicon-css3-plain", "devicon-javascript-plain", "devicon-threejs-original"]
+        title: 'Bobrmon',
+        tagline: 'Lernspiel, das JavaScript-Grundlagen mit rundenbasierten Kämpfen vermittelt.',
+        desc: '„Bobermon“ ist ein browserbasiertes Lernspiel, das die Grundlagen der JavaScript-Programmierung auf unterhaltsame Weise vermittelt. Das Spielkonzept kombiniert das Einsammeln von Items auf einem Spielfeld mit einem rundenbasierten Kampfsystem nach dem Vorbild von Pokémon. Die gesammelten Items repräsentieren dabei JavaScript-Code-Schnipsel wie Funktionen, Schleifen oder Bedingungen, die der Spieler aktiv verknüpfen muss, um die Kämpfe gegen Gegner zu bestehen. Von einfachen Funktionsaufrufen in Level 1 bis hin zu komplexen for-Schleifen in höheren Stufen deckt das Projekt ein breites Spektrum an Programmierlogik ab. Die Entwicklung wurde durch eine iterative Feedback-Methode begleitet, bei der Nutzer-Feedback direkt in die Optimierung der Interaktionen und Hitboxen einfloss. Das Projekt demonstriert eindrucksvoll, wie Gamification genutzt werden kann, um abstrakte Informatik-Konzepte greifbar und motivierend zu gestalten.',
+        images: ['bobrmon_1', 'bobrmon_2', 'bobrmon_3'],
+        tech: ['html', 'css', 'js', 'gsap']
     },
     {
-        id: 3,
-        title: "Wetterauer Störche DV",
-        desc: "Das Vereinsportal für die „Wetterauer Störche“ ist eine moderne, interaktive Web-Plattform, die alle wesentlichen Aspekte des Dart-Vereinslebens digital bündelt. Die Webseite bietet den Mitgliedern und Fans eine zentrale Anlaufstelle für aktuelle News, detaillierte Team-Informationen, Spielerprofile und den aktuellen Spielplan. Ein besonderes Augenmerk lag auf der Nutzererfahrung und der einfachen Verwaltbarkeit: Um den Vereinsmitgliedern die Pflege der Inhalte ohne Programmierkenntnisse zu ermöglichen, wurde ein „Lightweight CMS“ auf Basis von Google Sheets integriert. Über dieses können Texte und Termine eigenständig aktualisiert werden, die sofort live auf der Webseite erscheinen.",
-        images: [
-            "assets/wetterauer_störche_1.png",
-            "assets/wetterauer_störche_2.png",
-            "assets/wetterauer_störche_3.png",
-        ],
-        tools: ["devicon-html5-plain", "devicon-css3-plain", "devicon-javascript-plain", "devicon-threejs-original"]
+        title: 'Wetterauer Störche DV',
+        tagline: 'Vereinsportal mit Lightweight-CMS auf Basis von Google Sheets.',
+        desc: 'Das Vereinsportal für die „Wetterauer Störche“ ist eine moderne, interaktive Web-Plattform, die alle wesentlichen Aspekte des Dart-Vereinslebens digital bündelt. Die Webseite bietet den Mitgliedern und Fans eine zentrale Anlaufstelle für aktuelle News, detaillierte Team-Informationen, Spielerprofile und den aktuellen Spielplan. Ein besonderes Augenmerk lag auf der Nutzererfahrung und der einfachen Verwaltbarkeit: Um den Vereinsmitgliedern die Pflege der Inhalte ohne Programmierkenntnisse zu ermöglichen, wurde ein „Lightweight CMS“ auf Basis von Google Sheets integriert. Über dieses können Texte und Termine eigenständig aktualisiert werden, die sofort live auf der Webseite erscheinen.',
+        images: ['wetterauer_stoerche_1', 'wetterauer_stoerche_2', 'wetterauer_stoerche_3'],
+        tech: ['html', 'css', 'js', 'gsap', 'sheets']
     },
     {
-        id: 4,
-        title: "Portfolio",
-        desc: "Dieses Portfolio-Projekt ist eine maßgeschneiderte Web-Präsentation, die als digitale Visitenkarte meine Leidenschaft für modernes Webdesign und interaktive User-Experiences widerspiegelt. Die Plattform kombiniert eine minimalistische Ästhetik mit technischer Komplexität, um sowohl meine Fähigkeiten als Entwickler zu demonstrieren als auch eine intuitive Navigation für Besucher zu gewährleisten.",
-        images: [
-            "assets/portfolio_1.png",
-            "assets/portfolio_1.png"
-        ],
-        tools: ["devicon-html5-plain", "devicon-css3-plain", "devicon-javascript-plain", "devicon-threejs-original"]
+        title: 'Portfolio',
+        tagline: 'Meine digitale Visitenkarte – genau die Seite, die du gerade siehst.',
+        desc: 'Dieses Portfolio-Projekt ist eine maßgeschneiderte Web-Präsentation, die als digitale Visitenkarte meine Leidenschaft für modernes Webdesign und interaktive User-Experiences widerspiegelt. Die Plattform kombiniert eine minimalistische Ästhetik mit technischer Komplexität, um sowohl meine Fähigkeiten als Entwickler zu demonstrieren als auch eine intuitive Navigation für Besucher zu gewährleisten.',
+        images: ['portfolio_1'],
+        tech: ['html', 'css', 'js']
     }
 ];
 
-const modal = document.getElementById('project-modal');
-const closeModalBtn = document.getElementById('close-modal');
-const carouselImg = document.getElementById('carousel-img');
-let currentImages = [];
-let currentImgIndex = 0;
-let carouselTimer = null;
+const imgPath = (name) => `assets/web/${name}.jpg`;
+const pad = (n) => String(n + 1).padStart(2, '0');
 
-document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('click', () => {
-        const id = card.getAttribute('data-id'); 
-        openModal(id);
+function tagHTML(key) {
+    const t = TECH[key];
+    if (!t) return '';
+    const icon = t.icon ? `<i class="${t.icon}" aria-hidden="true"></i>` : '';
+    return `<span class="tag">${icon}${t.label}</span>`;
+}
+
+// ==========================================================
+// 2. Projektkarten rendern
+// ==========================================================
+const projectList = document.getElementById('project-list');
+
+projectsData.forEach((p, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'project reveal';
+    card.style.setProperty('--d', `${(i % 2) * 0.08}s`);
+    card.setAttribute('aria-label', `Projekt ${p.title} ansehen`);
+    card.innerHTML = `
+        <div class="project-media">
+            <img src="${imgPath(p.images[0])}" alt="Screenshot ${p.title}" loading="lazy" width="1600" height="900">
+            <span class="project-view">
+                Ansehen
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+        </div>
+        <div class="project-body">
+            <div>
+                <span class="project-num">${pad(i)} / ${pad(projectsData.length - 1)}</span>
+                <h3 class="project-title">${p.title}</h3>
+                <p class="project-tagline">${p.tagline}</p>
+            </div>
+            <div class="tags">${p.tech.map(tagHTML).join('')}</div>
+        </div>`;
+    card.addEventListener('click', () => openProject(i));
+
+    if (canHover) {
+        card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+    }
+    projectList.appendChild(card);
+});
+
+// ==========================================================
+// 3. Modals (native <dialog>)
+// ==========================================================
+let lastFocus = null;
+
+function openDialog(dialog) {
+    if (!dialog || dialog.open) return;
+    lastFocus = document.activeElement;
+    dialog.showModal();
+    document.body.classList.add('no-scroll');
+}
+
+function closeDialog(dialog) {
+    if (!dialog || !dialog.open || dialog.classList.contains('is-closing')) return;
+    const finish = () => {
+        dialog.classList.remove('is-closing');
+        dialog.close();
+    };
+    if (prefersReducedMotion) return finish();
+    dialog.classList.add('is-closing');
+    setTimeout(finish, 240);
+}
+
+document.querySelectorAll('dialog.modal').forEach((dialog) => {
+    // Schließen-Button
+    dialog.querySelectorAll('[data-close]').forEach((btn) =>
+        btn.addEventListener('click', () => closeDialog(dialog)));
+
+    // Klick auf Backdrop
+    dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) closeDialog(dialog);
+    });
+
+    // ESC: eigene Animation statt sofortigem Schließen
+    dialog.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeDialog(dialog);
+    });
+
+    dialog.addEventListener('close', () => {
+        if (!document.querySelector('dialog.modal[open]')) document.body.classList.remove('no-scroll');
+        if (dialog.id === 'project-modal') stopAutoplay();
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
     });
 });
 
-function openModal(id) {
-    const project = projectsData[id];
-    if(!project) return; 
-    
-    document.getElementById('modal-title').innerText = project.title;
-    document.getElementById('modal-desc').innerText = project.desc;
-    
-    const toolsContainer = document.getElementById('modal-tools');
-    toolsContainer.innerHTML = ''; 
-    project.tools.forEach(toolClass => {
-        const i = document.createElement('i');
-        i.className = toolClass;
-        toolsContainer.appendChild(i);
+document.querySelectorAll('[data-open]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openDialog(document.getElementById(link.dataset.open));
     });
-    
-    currentImages = project.images;
-    currentImgIndex = 0;
-    updateCarouselImage();
-    
-    modal.classList.add('show');
-    startCarousel();
+});
+
+// ==========================================================
+// 4. Projekt-Modal mit Galerie
+// ==========================================================
+const projectModal = document.getElementById('project-modal');
+const galleryImg = document.getElementById('gallery-img');
+const galleryThumbs = document.getElementById('gallery-thumbs');
+const galleryCount = document.getElementById('gallery-count');
+const galleryPrev = document.getElementById('gallery-prev');
+const galleryNext = document.getElementById('gallery-next');
+
+let current = { project: null, index: 0 };
+let autoplay = null;
+
+function openProject(i) {
+    const p = projectsData[i];
+    current = { project: p, index: 0 };
+
+    document.getElementById('modal-index').textContent = `Projekt ${pad(i)}`;
+    document.getElementById('modal-title').textContent = p.title;
+    document.getElementById('modal-desc').textContent = p.desc;
+    document.getElementById('modal-tags').innerHTML = p.tech.map(tagHTML).join('');
+
+    const multiple = p.images.length > 1;
+    galleryPrev.hidden = galleryNext.hidden = galleryCount.hidden = !multiple;
+    galleryThumbs.hidden = !multiple;
+
+    galleryThumbs.innerHTML = '';
+    p.images.forEach((name, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Bild ${idx + 1} anzeigen`);
+        b.innerHTML = `<img src="${imgPath(name)}" alt="" loading="lazy">`;
+        b.addEventListener('click', () => { showImage(idx); restartAutoplay(); });
+        galleryThumbs.appendChild(b);
+    });
+
+    showImage(0, true);
+    openDialog(projectModal);
+    projectModal.querySelector('.modal-panel').scrollTop = 0;
+    restartAutoplay();
 }
 
-function updateCarouselImage() {
-    gsap.to(carouselImg, {
-        duration: 0.4, 
-        opacity: 0, 
-        ease: "power2.inOut",
-        onComplete: () => {
-            carouselImg.src = currentImages[currentImgIndex];
-            gsap.to(carouselImg, { duration: 0.4, opacity: 1, ease: "power2.inOut" });
+function showImage(idx, instant = false) {
+    const imgs = current.project.images;
+    current.index = (idx + imgs.length) % imgs.length;
+    const src = imgPath(imgs[current.index]);
+
+    galleryCount.textContent = `${current.index + 1} / ${imgs.length}`;
+    galleryImg.alt = `${current.project.title} – Screenshot ${current.index + 1}`;
+    [...galleryThumbs.children].forEach((t, k) => t.classList.toggle('is-active', k === current.index));
+    galleryThumbs.children[current.index]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+
+    if (instant || prefersReducedMotion) {
+        galleryImg.src = src;
+        return;
+    }
+    galleryImg.classList.add('is-switching');
+    setTimeout(() => {
+        galleryImg.src = src;
+        const done = () => galleryImg.classList.remove('is-switching');
+        if (galleryImg.complete) done(); else galleryImg.onload = done;
+    }, 200);
+}
+
+function restartAutoplay() {
+    stopAutoplay();
+    if (prefersReducedMotion || current.project.images.length < 2) return;
+    autoplay = setInterval(() => showImage(current.index + 1), 5000);
+}
+function stopAutoplay() { clearInterval(autoplay); }
+
+galleryNext.addEventListener('click', () => { showImage(current.index + 1); restartAutoplay(); });
+galleryPrev.addEventListener('click', () => { showImage(current.index - 1); restartAutoplay(); });
+
+projectModal.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') { showImage(current.index + 1); restartAutoplay(); }
+    if (e.key === 'ArrowLeft')  { showImage(current.index - 1); restartAutoplay(); }
+});
+
+// Swipe auf Mobilgeräten
+(() => {
+    const stage = document.getElementById('gallery-stage');
+    let startX = 0, startY = 0;
+    stage.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            showImage(current.index + (dx < 0 ? 1 : -1));
+            restartAutoplay();
         }
-    });
+    }, { passive: true });
+})();
+
+// ==========================================================
+// 5. Navigation
+// ==========================================================
+const nav = document.getElementById('nav');
+const navToggle = document.getElementById('nav-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+
+function setMenu(open) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    mobileMenu.classList.toggle('is-open', open);
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('no-scroll', open);
 }
 
-// Karussell Steuerung
-function nextImage() {
-    currentImgIndex = (currentImgIndex + 1) % currentImages.length;
-    updateCarouselImage();
-}
-function prevImage() {
-    currentImgIndex = (currentImgIndex - 1 + currentImages.length) % currentImages.length;
-    updateCarouselImage();
-}
-function startCarousel() {
-    clearInterval(carouselTimer); 
-    carouselTimer = setInterval(nextImage, 5000);
-}
-function resetCarouselTimer() { startCarousel(); }
-
-document.getElementById('carousel-next').addEventListener('click', () => { nextImage(); resetCarouselTimer(); });
-document.getElementById('carousel-prev').addEventListener('click', () => { prevImage(); resetCarouselTimer(); });
-
-function closeModal() {
-    modal.classList.remove('show');
-    clearInterval(carouselTimer); 
-}
-closeModalBtn.addEventListener('click', closeModal);
-
-
-// ==========================================
-// D. Rechtliche Modals Logik (DSGVO & Impressum) mit GSAP Animation
-// ==========================================
-const dsgvoModal = document.getElementById('dsgvo-modal');
-const closeDsgvo = document.getElementById('close-dsgvo');
-const openDsgvoForm = document.getElementById('open-dsgvo-form');
-const openDsgvoFooter = document.getElementById('open-dsgvo-footer');
-
-const impressumModal = document.getElementById('impressum-modal');
-const closeImpressum = document.getElementById('close-impressum');
-const openImpressumFooter = document.getElementById('open-impressum-footer');
-
-// Edle GSAP-Öffnungs-Animation
-function playModalOpenAnimation(modalElement) {
-    const contentBox = modalElement.querySelector('.modal-content');
-    
-    // 1. Hintergrund faden und sichtbar machen
-    gsap.to(modalElement, { duration: 0.3, autoAlpha: 1, display: 'flex' });
-    
-    // 2. Textbox mit Federungs-Effekt von unten reinfliegen lassen
-    gsap.fromTo(contentBox, 
-        { scale: 0.85, y: 40, autoAlpha: 0 },
-        { duration: 0.55, scale: 1, y: 0, autoAlpha: 1, ease: "back.out(1.4)", clearProps: "transform" }
-    );
-}
-
-// Weiche GSAP-Schließ-Animation
-function playModalCloseAnimation(modalElement) {
-    const contentBox = modalElement.querySelector('.modal-content');
-    
-    gsap.to(contentBox, { duration: 0.25, scale: 0.9, y: -20, autoAlpha: 0, ease: "power2.in" });
-    gsap.to(modalElement, { duration: 0.3, autoAlpha: 0, delay: 0.05, onComplete: () => {
-        modalElement.style.display = 'none';
-    }});
-}
-
-// Event Listener - DSGVO
-if (openDsgvoForm) openDsgvoForm.addEventListener('click', (e) => { e.preventDefault(); playModalOpenAnimation(dsgvoModal); });
-if (openDsgvoFooter) openDsgvoFooter.addEventListener('click', (e) => { e.preventDefault(); playModalOpenAnimation(dsgvoModal); });
-if (closeDsgvo) closeDsgvo.addEventListener('click', () => playModalCloseAnimation(dsgvoModal));
-
-// Event Listener - Impressum
-if (openImpressumFooter) openImpressumFooter.addEventListener('click', (e) => { e.preventDefault(); playModalOpenAnimation(impressumModal); });
-if (closeImpressum) closeImpressum.addEventListener('click', () => playModalCloseAnimation(impressumModal));
-
-// Globaler Klick außerhalb schließt die Modals
-window.addEventListener('click', (e) => {
-    if (e.target === modal) { closeModal(); }
-    if (e.target === dsgvoModal) { playModalCloseAnimation(dsgvoModal); }
-    if (e.target === impressumModal) { playModalCloseAnimation(impressumModal); }
+navToggle.addEventListener('click', () => setMenu(navToggle.getAttribute('aria-expanded') !== 'true'));
+mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) setMenu(false);
 });
-
-
-// ==========================================
-// E. Sanfte Scroll-Animationen (GSAP)
-// ==========================================
-gsap.registerPlugin(ScrollTrigger);
-
-// Timeline Sektion
-gsap.utils.toArray('.gsap-fade-left').forEach((box) => {
-    gsap.fromTo(box, 
-        { autoAlpha: 0, x: -50 }, 
-        { 
-            scrollTrigger: { trigger: box, start: "top 85%", toggleActions: "play none none reverse" },
-            autoAlpha: 1, x: 0, duration: 0.8, ease: "power3.out"
-        }
-    );
-});
-
-/*
 window.addEventListener('resize', () => {
-    const container = document.getElementById('stars-container');
-    if (window.innerWidth <= 768) {
-        if (container && container.children.length === 0) {
-            createStars(); // Nur erstellen, wenn noch keine Sterne da sind
+    if (window.innerWidth > 860 && mobileMenu.classList.contains('is-open')) setMenu(false);
+});
+
+const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 20);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Aktiven Menüpunkt markieren
+const navLinks = [...document.querySelectorAll('[data-nav]')];
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${entry.target.id}`));
+    });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s));
+document.querySelector('.hero') && new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) navLinks.forEach((l) => l.classList.remove('is-active'));
+}, { rootMargin: '-45% 0px -50% 0px' }).observe(document.querySelector('.hero'));
+
+document.getElementById('to-top').addEventListener('click', () =>
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' }));
+
+// ==========================================================
+// 6. Scroll-Reveal & Effekte
+// ==========================================================
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
         }
-    } else {
-        if (container) {
-            container.innerHTML = ''; // Sterne löschen, wenn wir auf Desktop wechseln
-        }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+requestAnimationFrame(() => document.body.classList.add('is-loaded'));
+
+// 3D-Tilt fürs Portrait (nur Desktop)
+const tiltEl = document.querySelector('[data-tilt]');
+if (tiltEl && canHover && !prefersReducedMotion) {
+    tiltEl.addEventListener('pointermove', (e) => {
+        const r = tiltEl.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        tiltEl.style.setProperty('--ry', `${x * 10}deg`);
+        tiltEl.style.setProperty('--rx', `${-y * 10}deg`);
+    });
+    tiltEl.addEventListener('pointerleave', () => {
+        tiltEl.style.setProperty('--ry', '0deg');
+        tiltEl.style.setProperty('--rx', '0deg');
+    });
+}
+
+// E-Mail kopieren
+const copyBtn = document.getElementById('copy-mail');
+copyBtn?.addEventListener('click', async () => {
+    const label = copyBtn.querySelector('span');
+    try {
+        await navigator.clipboard.writeText(copyBtn.dataset.copy);
+        label.textContent = 'Kopiert!';
+        copyBtn.classList.add('is-copied');
+    } catch {
+        label.textContent = 'Fehler';
     }
-});*/
+    setTimeout(() => {
+        label.textContent = 'Kopieren';
+        copyBtn.classList.remove('is-copied');
+    }, 2000);
+});
 
+document.getElementById('year').textContent = new Date().getFullYear();
 
-// Profil Sektion
-gsap.fromTo('.gsap-fade-up', 
-    { autoAlpha: 0, y: 50 }, 
-    {
-        scrollTrigger: { trigger: ".about-right", start: "top 75%", toggleActions: "play none none reverse" },
-        autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.2, ease: "power3.out"
-    }
-);
-
-// Projekte Sektion H2
-gsap.fromTo('.project-section h2',
-    { autoAlpha: 0, y: -30 },
-    {
-        scrollTrigger: { trigger: ".project-section", start: "top 85%", toggleActions: "play none none reverse" },
-        autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out"
-    }
-);
-
-// Projekt Karten Stagger
-gsap.fromTo('.project-card',
-    { autoAlpha: 0, y: 50 },
-    {
-        scrollTrigger: { trigger: ".project-grid", start: "top 80%", toggleActions: "play none none reverse" },
-        autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power3.out"
-    }
-);
-
-// Kontakt Sektion H2
-gsap.fromTo('.contact-section h2',
-    { autoAlpha: 0, y: -30 },
-    {
-        scrollTrigger: { trigger: ".contact-section", start: "top 85%", toggleActions: "play none none reverse" },
-        autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out"
-    }
-);
-
-// Kontakt Links
-gsap.fromTo('.contact-left',
-    { autoAlpha: 0, x: -50 },
-    {
-        scrollTrigger: { trigger: ".contact-container", start: "top 80%", toggleActions: "play none none reverse" },
-        autoAlpha: 1, x: 0, duration: 0.8, ease: "power3.out"
-    }
-);
-
-// Kontakt Formular
-gsap.fromTo('.contact-right',
-    { autoAlpha: 0, x: 50 },
-    {
-        scrollTrigger: { trigger: ".contact-container", start: "top 80%", toggleActions: "play none none reverse" },
-        autoAlpha: 1, x: 0, duration: 0.8, ease: "power3.out"
-    }
-);
-
-
-// ==========================================
-// F. Kontaktformular mit EmailJS
-// ==========================================
-emailjs.init("cm8isK5lhVnIGFEUZ");
-
+// ==========================================================
+// 7. Kontaktformular (EmailJS)
+// ==========================================================
 const contactForm = document.getElementById('contact-form');
-const submitBtn = document.querySelector('.submit-btn');
+const submitBtn = contactForm.querySelector('.submit-btn');
+const submitLabel = submitBtn.querySelector('.submit-label');
+const formStatus = document.getElementById('form-status');
 
-if (contactForm) {
-    contactForm.addEventListener('submit', function(event) {
-        event.preventDefault(); 
-        
-        const originalBtnText = submitBtn.innerText;
-        submitBtn.innerText = 'Wird gesendet...';
-        submitBtn.style.opacity = '0.7';
-        submitBtn.disabled = true;
+if (window.emailjs) emailjs.init('cm8isK5lhVnIGFEUZ');
 
-        emailjs.sendForm('service_cdofwv5', 'template_ldom9dp', this)
-            .then(function() {
-                alert('Vielen Dank! Deine Nachricht wurde erfolgreich gesendet.');
-                contactForm.reset(); 
-                submitBtn.innerText = originalBtnText;
-                submitBtn.style.opacity = '1';
-                submitBtn.disabled = false;
-            }, function(error) {
-                alert('Hoppla, da ist etwas schiefgelaufen: ' + JSON.stringify(error));
-                submitBtn.innerText = originalBtnText;
-                submitBtn.style.opacity = '1';
-                submitBtn.disabled = false;
-            });
-    });
+function setStatus(msg, type = '') {
+    formStatus.textContent = msg;
+    formStatus.className = `form-status ${type ? 'is-' + type : ''}`;
 }
 
-// ==========================================
-// H. Animierter Sternenhintergrund (Desktop & Mobile)
-// ==========================================
-
-// 1. WICHTIG: GSAP mitteilen, dass wir das ScrollTrigger Plugin nutzen
-gsap.registerPlugin(ScrollTrigger);
-
-function createStars() {
-    const container = document.getElementById('stars-container');
-    
-    if (!container) return;
-
-    const numberOfStars = 222;
-
-    for (let i = 0; i < numberOfStars; i++) {
-        const star = document.createElement('div');
-        star.className = 'star';
-        
-        const size = Math.random() * 2 + 2; 
-        star.style.width = `${size}px`;
-        star.style.height = `${size}px`;
-        
-        star.style.top = `${Math.random() * 100}vh`;
-        star.style.left = `${Math.random() * 100}vw`;
-        
-        container.appendChild(star);
-
-        // Animation 1: Das Blinken (Pulsieren)
-        gsap.to(star, {
-            duration: Math.random() * 3 + 2,
-            opacity: Math.random() * 0.5 + 0.5,
-            repeat: -1,
-            yoyo: true,
-            delay: Math.random() * 5,
-            ease: "sine.inOut"
-        });
-        
-        // Animation 2: Der Parallax-Effekt beim Scrollen
-        gsap.to(star, {
-            scrollTrigger: {
-                trigger: "body",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: true,
-            },
-            y: `-${Math.random() * 2000 + 300}`, // Bestimmt die Stärke des Scroll-Effekts
-            ease: "none"
-        });
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    createStars();
-});
-
-// ==========================================
-// Scroll-To-Top Button Logik
-// ==========================================
-const scrollToTopBtn = document.getElementById("scrollToTopBtn");
-
-// 1. Button einblenden/ausblenden beim Scrollen
-window.addEventListener("scroll", () => {
-    // Wenn mehr als 300 Pixel gescrollt wurde
-    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-        scrollToTopBtn.style.display = "block";
-        // GSAP Fade-In (falls du es weich einblenden willst)
-        gsap.to(scrollToTopBtn, { opacity: 1, duration: 0.3 });
-    } else {
-        // GSAP Fade-Out und dann display: none
-        gsap.to(scrollToTopBtn, { 
-            opacity: 0, 
-            duration: 0.3, 
-            onComplete: () => scrollToTopBtn.style.display = "none" 
-        });
-    }
-});
-
-scrollToTopBtn.addEventListener("click", () => {
-    // Scrollt in 1 Sekunde butterweich nach ganz oben
-    gsap.to(window, { 
-        duration: 1, 
-        scrollTo: 0, 
-        ease: "power2.inOut" // Sanftes Anfahren und Abbremsen
+contactForm.querySelectorAll('input, textarea').forEach((el) => {
+    el.addEventListener('input', () => {
+        (el.closest('.field') || el.closest('.checkbox'))?.classList.remove('is-invalid');
     });
+});
+
+contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    let valid = true;
+    contactForm.querySelectorAll('input, textarea').forEach((el) => {
+        const ok = el.checkValidity();
+        (el.closest('.field') || el.closest('.checkbox'))?.classList.toggle('is-invalid', !ok);
+        if (!ok) valid = false;
+    });
+
+    if (!valid) {
+        setStatus('Bitte fülle alle Felder korrekt aus und bestätige die Datenschutzerklärung.', 'error');
+        contactForm.querySelector('.is-invalid input, .is-invalid textarea')?.focus();
+        return;
+    }
+
+    if (!window.emailjs) {
+        setStatus('Der Versand ist gerade nicht verfügbar. Schreib mir gern direkt per E-Mail.', 'error');
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Wird gesendet …';
+    setStatus('');
+
+    emailjs.sendForm('service_cdofwv5', 'template_ldom9dp', contactForm)
+        .then(() => {
+            setStatus('Vielen Dank! Deine Nachricht wurde erfolgreich gesendet.', 'success');
+            contactForm.reset();
+        })
+        .catch(() => {
+            setStatus('Hoppla, da ist etwas schiefgelaufen. Bitte versuche es erneut oder schreib mir direkt per E-Mail.', 'error');
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitLabel.textContent = 'Nachricht senden';
+        });
 });
